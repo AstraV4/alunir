@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbe, création de sites web</title>
+<meta name="claude:search" content="Site vitrine sombre et animé d'un studio de création de sites web. On y compare maquette et site fini avec un curseur, on découvre les services, quatre sites de démonstration, trois offres avec tarifs et tableau comparatif, les étapes, une FAQ et un formulaire de devis. Landing page, portfolio, agence web.">
+<meta name="description" content="Création de sites web sur-mesure et animés : vitrines, sites multi-pages, boutiques et applications. Devis gratuit.">
+<meta name="theme-color" content="#08090C">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Orbe, création de sites web sur-mesure"><meta property="og:description" content="Sites vitrines, boutiques en ligne et applications web. Design sur-mesure, prix clairs, devis gratuit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%2308090C'/%3E%3Ccircle cx='15' cy='15' r='9' fill='none' stroke='%23818cf8' stroke-width='3'/%3E%3Ccircle cx='18' cy='12' r='3.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{color-scheme:dark;--grad:linear-gradient(100deg,#6366F1,#06B6D4)}
+html{scroll-behavior:smooth;scroll-padding-top:96px;background:#08090C}
+body{margin:0;background:#08090C;color:#F8FAFC;font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#root{overflow-x:clip}
+h1,h2,h3{font-family:Syne,system-ui,sans-serif;text-wrap:balance}
+::selection{background:#6366F1;color:#fff}
+:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.h1{font-weight:700;font-size:clamp(34px,6.1vw,84px);line-height:1.06;letter-spacing:-.035em}
+.h2{font-weight:700;font-size:clamp(30px,4.4vw,56px);line-height:1.08;letter-spacing:-.03em}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1)}
+
+/* Fond du hero : grille + orbes */
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(90% 70% at 50% 20%,#000,transparent);mask-image:radial-gradient(90% 70% at 50% 20%,#000,transparent)}
+.grid-lit{position:absolute;inset:0;opacity:0;transition:opacity .4s;background-image:linear-gradient(#818cf8 1px,transparent 1px),linear-gradient(90deg,#22d3ee 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(240px at var(--x,50%) var(--y,30%),rgba(0,0,0,.7),transparent);mask-image:radial-gradient(240px at var(--x,50%) var(--y,30%),rgba(0,0,0,.7),transparent)}
+.hero:hover .grid-lit{opacity:1}
+.orb{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.o1{width:900px;height:900px;right:-220px;top:-260px;background:radial-gradient(closest-side,rgba(99,102,241,.42),transparent);animation:drift 18s ease-in-out infinite alternate}
+.o2{width:760px;height:760px;left:-300px;top:260px;background:radial-gradient(closest-side,rgba(6,182,212,.26),transparent);animation:drift 23s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-90px,110px) scale(1.15)}}
+
+/* Boutons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:14px;font-weight:600;white-space:nowrap;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;inset:0;transform:translateX(-120%) skewX(-18deg);background:linear-gradient(90deg,transparent,var(--shine),transparent);pointer-events:none}
+.btn-p{background:#F8FAFC;color:#08090C;--shine:rgba(99,102,241,.45)}
+.btn-g{--shine:rgba(255,255,255,.22);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.btn svg{transition:transform .25s}
+@media(hover:hover){.btn:hover::after{transform:translateX(120%) skewX(-18deg);transition:transform .75s ease}
+ .btn-p:hover{box-shadow:0 10px 44px -8px rgba(99,102,241,.75),0 4px 22px -6px rgba(6,182,212,.6)}
+ .btn-g:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.09)}
+ .btn:hover svg{transform:translateX(3px)}}
+
+/* Comparateur maquette / site fini */
+.cmp{position:relative;container-type:inline-size;aspect-ratio:16/8.6;overflow:hidden;touch-action:pan-y}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;touch-action:pan-y}
+.cmp input:focus-visible~.bar{outline:2px solid #67e8f9;outline-offset:4px}
+.scene{position:absolute;inset:0}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .ui{position:absolute;inset:0;padding:3.2cqw 4cqw;display:flex;flex-direction:column;color:#fff6ec}
+.scene .t{width:fit-content}
+.scene .name{font:700 clamp(15px,1.9cqw,24px)/1.2 Syne}
+.scene .big{font:700 clamp(27px,5.6cqw,72px)/1.04 Syne;letter-spacing:-.03em;margin-top:3.4cqw}
+.scene .sm{font-size:clamp(13px,1.35cqw,17px);line-height:1.5}
+.scene .book{margin-top:auto;display:flex;gap:clamp(14px,2.6cqw,36px);align-items:center;width:fit-content;background:rgba(32,14,36,.78);border-radius:16px;padding:12px 12px 12px 20px}
+.scene .go{background:#ffb27a;color:#2a1024;font-weight:600;border-radius:10px;padding:10px 16px}
+.wire{background:#0c0e14}
+.wire .t{background:#272d3b;color:transparent;border-radius:6px}
+.wire .go{background:none;box-shadow:inset 0 0 0 1.5px #6b7488}
+.wire .book{background:#0c0e14;box-shadow:inset 0 0 0 1.5px #4a5265}
+.bar{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(#818cf8,#22d3ee);box-shadow:0 0 26px 3px rgba(99,102,241,.75);z-index:4;pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:#F8FAFC;color:#08090C;display:grid;place-items:center}
+@media(max-width:700px){.cmp{aspect-ratio:4/4.7}.scene .ui{padding:20px}.scene .big{margin-top:22px}.scene .hm{display:none}}
+
+/* Bandeau infini */
+.mq{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq ul{display:flex;flex:none;align-items:center;animation:mq 34s linear infinite}
+.mq:hover ul{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* Projets */
+.svc{transition:border-color .3s,transform .3s}.svc .ico{transition:background .3s,color .3s}
+@media(hover:hover){.svc:hover{border-color:rgba(129,140,248,.5);transform:translateY(-3px)}.svc:hover .ico{background:#6366F1;color:#fff}}
+.proj{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;background:#0e1016;transition:border-color .3s}
+.proj.on{border-color:rgba(255,255,255,.28)}
+.mini{container-type:inline-size;height:392px;flex:none;display:flex;flex-direction:column;overflow:hidden}
+.chrome{display:flex;align-items:center;gap:6px;height:34px;flex:none;padding:0 14px;background:#1b1e27;color:#A6ADBD;font-size:13px}.chrome i{width:9px;height:9px;border-radius:50%;background:#3b4150}.chrome span{margin-left:8px}
+.body{position:relative;flex:1;overflow:hidden}
+.pic{position:absolute;inset:0 0 0 45%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%);mask-image:linear-gradient(90deg,transparent,#000 7%)}.pic svg{width:100%;height:100%;display:block;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.on .pic svg{transform:scale(1.035)}
+.mnav{position:relative;display:flex;align-items:center;gap:20px;padding:18px 24px;font-size:14px}.mnav b{font:700 18px/1.2 Syne;margin-right:6px}
+.txt{position:absolute;left:24px;bottom:34px;width:43%}
+.mh{font:700 clamp(24px,4.9cqw,34px)/1.08 Syne;letter-spacing:-.02em}.mp{font-size:15px;line-height:1.45;margin-top:12px}
+.mb{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:9px;font-size:14px;font-weight:600}
+@container(max-width:560px){.pic{inset:0 0 0 52%}.txt{width:46%;left:20px;bottom:24px}.mnav{padding:16px 20px}}
+@container(max-width:430px){.mini{height:420px}.pic{inset:47% 0 0 0;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}.txt{width:auto;right:20px;bottom:auto;top:54px}.mnav span,.mp{display:none}.mb{margin-top:12px}.mh{font-size:25px}}
+.run{animation:run 2.6s linear infinite;animation-play-state:paused}.r2{animation-duration:3.1s}.r3{animation-duration:3.7s}
+.on .run{animation-play-state:running}
+@keyframes run{to{stroke-dashoffset:-1}}
+.beam{opacity:.06;transition:opacity .5s}.on .beam{opacity:1}.on .beam.b2{transition-delay:.12s}.on .beam.b3{transition-delay:.24s}
+.bulb{fill:#57443a;transition:fill .4s}.on .bulb{fill:#fff3cf}
+.fl{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s}
+.on .fl{animation:fl .9s ease-in-out infinite alternate}.on .f2{animation-duration:.62s}.on .f3{animation-duration:.48s}
+@keyframes fl{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.95,1.07) skewX(2deg)}100%{transform:scale(1.04,.95) skewX(-3deg)}}
+.fill{transform-origin:0 50%;transform:scaleX(.28);transition:transform 1s cubic-bezier(.2,.8,.2,1)}.on .fill{transform:scaleX(.86)}
+.ring{stroke-dasharray:.28 1;transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}.on .ring{stroke-dasharray:.86 1}
+
+/* Offres */
+.offer{position:relative;border-radius:26px;height:100%}
+.offer .in{position:relative;height:100%;border-radius:25px;overflow:hidden;display:flex;flex-direction:column;padding:30px}
+.offer .in::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(129,140,248,.22),transparent 70%);pointer-events:none}
+.offer:hover .in::before{opacity:1}
+.offer.pop{padding:2px;background:conic-gradient(from var(--a),#6366F1,#06B6D4 25%,#262a3a 45%,#6366F1 60%,#06B6D4 80%,#6366F1);animation:spin 7s linear infinite;box-shadow:0 30px 110px -30px rgba(99,102,241,.6)}
+.offer.pop .in{background:linear-gradient(180deg,#171a2c,#0c0e15 60%)}
+@keyframes spin{to{--a:360deg}}
+
+.field{width:100%;min-height:52px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 16px;font-size:16px;color:#F8FAFC;transition:border-color .2s,background .2s}
+.field::placeholder{color:#8891a3}
+.field:focus{outline:0;border-color:#818cf8;background:rgba(99,102,241,.1);box-shadow:0 0 0 3px rgba(99,102,241,.25)}
+.field[aria-invalid=true]{border-color:#fb7185}
+.link{position:relative}.link::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+@media(hover:hover){.link:hover::after{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orb,.mq ul,.offer.pop,.run,.on .fl{animation:none}.mq{overflow-x:auto}}
+</style>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="root"><div class="wrap" style="padding-top:150px"><h1 class="h1">Des sites web qui marquent les esprits et convertissent</h1></div></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="assets/icons.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+/* ============ À PERSONNALISER ============ */
+const BRAND = {
+  name: 'Orbe',                      // nom de l'activité
+  email: '',                         // adresse de contact affichée sur le site (vide = masquée)
+  formEndpoint: ''                   // URL du service de formulaire (Formspree, API…). Vide = démonstration
+};
+const OFFERS = [
+  { id:'starter', name:'Starter', sub:'Site vitrine express', once:'890', month:'79', from:false,
+    pitch:'Pour les artisans, les indépendants et les lancements rapides.', delay:'En ligne en 1 à 2 semaines',
+    list:['One-page animé, jusqu’à 6 sections','Formulaire de contact relié à votre e-mail','Adapté mobile, tablette et ordinateur','SEO de base et fiche Google reliée','1 cycle de retouches'] },
+  { id:'pro', name:'Pro', sub:'Multi-pages et animations', once:'2 490', month:'239', from:false, pop:true,
+    pitch:'Pour les entreprises qui veulent que leur site travaille pour elles.', delay:'En ligne en 3 à 5 semaines',
+    list:['Site complet sur-mesure, jusqu’à 10 pages','Animations avancées et transitions de page','Tableau de bord ou module interactif','Vitesse et SEO optimisés page par page','Contenus modifiables par vous-même','3 cycles de retouches'] },
+  { id:'surmesure', name:'Sur-Mesure', sub:'Expérience Awwwards', once:'5 900', month:'549', from:true,
+    pitch:'Pour les boutiques, plateformes et marques qui veulent se démarquer.', delay:'Planning défini ensemble',
+    list:['Application web, boutique ou plateforme','Direction artistique 100 % unique','Fonctionnalités interactives complexes','Paiement, comptes clients, connexions API','Accompagnement prioritaire','Retouches illimitées en phase de design'] }
+];
+/* ========================================= */
+
+const {useState,useRef,useEffect}=React;
+const {motion,AnimatePresence,MotionConfig,useScroll,useSpring,useTransform,useMotionValue,useInView,useReducedMotion,animate}=window.Motion;
+const html=htm.bind(React.createElement);
+/* Icônes Lucide : <${L.Check} size=${18}/> (tracés dans assets/icons.js) */
+const L=Object.fromEntries(Object.entries(window.ICONS).map(([n,d])=>[n,({size=24,className='',...p})=>html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden=${p['aria-label']?undefined:true} className=${className} ...${p} dangerouslySetInnerHTML=${{__html:d}}/>`]));
+const EASE=[.16,1,.3,1];
+const NAV=[['Accueil','accueil'],['Services','services'],['Réalisations','realisations'],['Offres & Tarifs','offres'],['Process','process'],['FAQ','faq']];
+const go=id=>document.getElementById(id)?.scrollIntoView();
+
+const group={hidden:{},show:{transition:{staggerChildren:.09}}};
+const item={hidden:{opacity:0,y:28},show:{opacity:1,y:0,transition:{duration:.8,ease:EASE}}};
+const Stagger=({children,className,amount=.15})=>html`<${motion.div} className=${className} variants=${group} initial="hidden" whileInView="show" viewport=${{once:true,amount}}>${children}<//>`;
+const Item=({children,className})=>html`<${motion.div} className=${className} variants=${item}>${children}<//>`;
+
+/* Titre cinétique : chaque mot monte derrière un masque */
+function Kinetic({as='h2',text,className,load}){
+  const T=motion[as];
+  const p=load?{animate:'show'}:{whileInView:'show',viewport:{once:true,amount:.5}};
+  return html`<${T} className=${className} initial="hidden" ...${p} variants=${{hidden:{},show:{transition:{staggerChildren:.055,delayChildren:load?.15:0}}}}>
+    ${text.split(' ').map((w,i)=>html`<${React.Fragment} key=${i}><span style=${{display:'inline-block',overflow:'hidden',verticalAlign:'top',padding:'0 .05em .14em 0',marginBottom:'-.14em'}}><${motion.span} style=${{display:'inline-block'}} variants=${{hidden:{y:'115%',rotate:5},show:{y:0,rotate:0,transition:{duration:1,ease:EASE}}}}>${w}<//></span>${' '}<//>`)}
+  <//>`;
+}
+const Logo=()=>html`<span className="flex items-center gap-2.5 font-display font-bold text-xl tracking-tight">
+  <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#818cf8"/><stop offset="1" stopColor="#06B6D4"/></linearGradient></defs><circle cx="15" cy="15" r="12.5" fill="none" stroke="url(#lg)" strokeWidth="3"/><circle cx="19" cy="11" r="4.5" fill="#F8FAFC"/></svg>${BRAND.name}</span>`;
+
+function Header(){
+  const [open,setOpen]=useState(false);
+  const {scrollYProgress}=useScroll(); const sx=useSpring(scrollYProgress,{stiffness:160,damping:30});
+  useEffect(()=>{const k=e=>e.key==='Escape'&&setOpen(false);addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+  return html`<header className="fixed inset-x-0 top-0 z-50 pt-3"><div className="wrap">
+    <div className="relative rounded-2xl border border-white/10 overflow-hidden" style=${{background:'rgba(12,14,20,.72)',backdropFilter:'blur(18px)',WebkitBackdropFilter:'blur(18px)'}}>
+      <div className="flex items-center justify-between h-16 pl-5 pr-2">
+        <a href="#accueil" aria-label=${BRAND.name+', accueil'}><${Logo}/></a>
+        <nav aria-label="Navigation principale" className="hidden lg:flex gap-8 text-[15px] text-mute">${NAV.map(([t,h])=>html`<a key=${h} href=${'#'+h} className="link py-2.5 hover:text-snow transition-colors">${t}</a>`)}</nav>
+        <div className="flex items-center gap-2">
+          <a href="#contact" className="btn btn-p !hidden sm:!inline-flex !min-h-[46px] !px-5 text-[15px]">Démarrer un projet</a>
+          <button className="lg:hidden grid place-items-center w-12 h-12 rounded-xl" aria-label=${open?'Fermer le menu':'Ouvrir le menu'} aria-expanded=${open} onClick=${()=>setOpen(!open)}><${open?L.X:L.Menu} size=${22}/></button>
+        </div>
+      </div>
+      <${AnimatePresence} initial=${false}>${open&&html`<${motion.nav} key="m" aria-label="Menu mobile" className="lg:hidden overflow-hidden" initial=${{height:0,opacity:0}} animate=${{height:'auto',opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:.4,ease:EASE}}>
+        <div className="px-5 pb-5 pt-1 flex flex-col">${[...NAV,['Démarrer un projet','contact']].map(([t,h])=>html`<a key=${h} href=${'#'+h} onClick=${()=>setOpen(false)} className="py-3 text-xl font-display font-semibold border-t border-white/10">${t}</a>`)}</div><//>`}<//>
+      <${motion.div} className="absolute bottom-0 inset-x-0 h-[2px]" style=${{scaleX:sx,transformOrigin:'0 50%',background:'var(--grad)'}}/>
+    </div></div></header>`;
+}
+
+/* La même page, en fil de fer puis terminée */
+function Scene({wire}){
+  const s=(fill)=>wire?{fill:'#0c0e14',stroke:'#4a5265',strokeWidth:2}:{fill};
+  return html`<div className=${'scene '+(wire?'wire':'')} aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      ${!wire&&html`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#2b1a4a"/><stop offset=".42" stopColor="#a3456a"/><stop offset=".7" stopColor="#ff9c6b"/></linearGradient><radialGradient id="sun"><stop stopColor="#ffd9a0" stopOpacity=".75"/><stop offset="1" stopColor="#ff9c6b" stopOpacity="0"/></radialGradient></defs><rect width="1600" height="900" fill="url(#sky)"/><circle cx="1070" cy="330" r="330" fill="url(#sun)"/>`}
+      <circle cx="1070" cy="310" r="84" ...${s('#ffe4b8')}/>
+      <path d="M0 560 180 430 300 500 470 330 600 450 760 290 900 440 1060 340 1220 470 1400 360 1600 480V900H0Z" ...${s('#8f3f69')}/>
+      <path d="M760 290 694 350 732 342 762 372 792 336 834 370Z" ...${s('#ffd3b8')}/><path d="M1400 360 1340 397 1378 396 1402 420 1428 394 1462 398Z" ...${s('#ffc4a8')}/>
+      <path d="M0 660 220 540 380 630 560 480 720 610 930 500 1120 640 1330 520 1600 640V900H0Z" ...${s('#552654')}/>
+      <path d="M0 790 260 700 520 780 820 690 1100 770 1380 700 1600 760V900H0Z" ...${s('#26112f')}/>
+      <path d="M884 738V662L958 606 1032 662V752Z" ...${s('#3d1c3c')}/><path d="M868 668 958 598 1048 668" fill="none" stroke=${wire?'#4a5265':'#150a1c'} strokeWidth=${wire?2:12}/>
+      <rect x="912" y="676" width="34" height="34" ...${s('#ffd27d')}/><rect x="970" y="676" width="34" height="34" ...${s('#ffd27d')}/>
+    </svg>
+    <div className="ui"><div className="flex justify-between items-center"><span className="t name">Refuge Altaïr</span><span className="hm flex gap-8 sm"><span className="t">Chambres</span><span className="t">Table</span><span className="t">Sentiers</span></span></div>
+      <div className="big"><div className="t">Dormir plus haut</div><div className="t mt-1">que les nuages.</div></div>
+      <div className="t sm mt-4">Six chambres face aux sommets, à 2 140 m.</div>
+      <div className="book sm"><span className="t">Ven. 12 juin</span><span className="t hm">2 nuits</span><span className="go"><span className="t">Réserver</span></span></div></div></div>`;
+}
+function Compare(){
+  const reduce=useReducedMotion(), rest=innerWidth<700?86:66;
+  const raw=useMotionValue(4), x=useSpring(raw,{stiffness:170,damping:26});
+  const clip=useTransform(x,v=>`inset(0 0 0 ${v}%)`), left=useTransform(x,v=>v+'%');
+  const [val,setVal]=useState(rest), touched=useRef(false);
+  useEffect(()=>{ if(reduce){raw.jump(rest);x.jump(rest);return}
+    const c=animate(raw,[4,95,rest],{duration:3.4,delay:1.1,ease:'easeInOut'}); return()=>c.stop()},[]);
+  const set=v=>{touched.current=true;raw.stop();raw.set(v);setVal(Math.round(v))};
+  const move=e=>{if(e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect();set(Math.min(97,Math.max(3,(e.clientX-r.left)/r.width*100)))};
+  return html`<div className="rounded-[22px] border border-white/15 overflow-hidden bg-[#12141c]" style=${{boxShadow:'0 50px 140px -40px rgba(99,102,241,.55)'}}>
+    <div className="flex items-center justify-between h-11 px-4 text-[13px] text-mute border-b border-white/10"><span className="text-snow">Site fini</span><span className="hidden sm:block">Déplacez le curseur : la maquette devient un vrai site</span><span>Maquette</span></div>
+    <div className="cmp" onPointerMove=${move}><${Scene}/><${motion.div} className="absolute inset-0" style=${{clipPath:clip}}><${Scene} wire/><//>
+      <input id="compare" type="range" min="3" max="97" value=${val} onChange=${e=>set(+e.target.value)} aria-label="Comparer la maquette et le site fini"/>
+      <${motion.div} className="bar" style=${{left}}><span className="knob"><${L.MoveHorizontal} size=${20}/></span><//></div></div>`;
+}
+function Hero(){
+  const ref=useRef(); const {scrollYProgress}=useScroll({target:ref,offset:['start start','end start']});
+  const rx=useTransform(scrollYProgress,[0,.35],[14,0]), sc=useTransform(scrollYProgress,[0,.35],[.96,1]);
+  const reduce=useReducedMotion();
+  const mv=e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--x',e.clientX-r.left+'px');e.currentTarget.style.setProperty('--y',e.clientY-r.top+'px')};
+  const late=d=>({initial:{opacity:0,y:20},animate:{opacity:1,y:0},transition:{duration:.9,delay:d,ease:EASE}});
+  return html`<section id="accueil" ref=${ref} onPointerMove=${mv} className="hero relative pt-32 sm:pt-36 pb-20 overflow-hidden">
+    <div className="orb o1"/><div className="orb o2"/><div className="grid-bg"/><div className="grid-lit"/>
+    <div className="wrap relative">
+      <${motion.div} ...${late(.05)} className="inline-flex items-center gap-2.5 rounded-full glass px-4 h-10 text-sm mb-6"><span className="relative flex w-2 h-2"><span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping motion-reduce:animate-none"/><span className="relative w-2 h-2 rounded-full bg-emerald-400"/></span>Disponible pour de nouveaux projets<//>
+      <${Kinetic} as="h1" load className="h1 max-w-[1120px]" text="Des sites web qui marquent les esprits et convertissent"/>
+      <div className="mt-7 mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-7">
+        <${motion.p} ...${late(.7)} className="text-lg text-mute max-w-[560px]">Je crée votre site de A à Z : design, développement, animations et mise en ligne. Vous obtenez un site rapide, beau sur mobile, qui donne envie de vous contacter.<//>
+        <${motion.div} ...${late(.85)} className="flex flex-col sm:flex-row gap-3"><a href="#offres" className="btn btn-p">Voir les offres <${L.ArrowRight} size=${18}/></a><a href="#realisations" className="btn btn-g">Voir mes créations</a><//>
+      </div>
+      <${motion.div} initial=${{opacity:0,y:70}} animate=${{opacity:1,y:0}} transition=${{duration:1.2,delay:.6,ease:EASE}} style=${{perspective:1600}}><${motion.div} style=${reduce?{}:{rotateX:rx,scale:sc,transformOrigin:'50% 0%'}}><${Compare}/><//><//>
+    </div></section>`;
+}
+
+const TECH=[['React','Atom'],['Design sur-mesure','PenTool'],['Animations 60 i/s','Zap'],['Responsive mobile','Smartphone'],['SEO','Search'],['Framer Motion','Sparkles'],['E-commerce','ShoppingBag'],['Tailwind CSS','Wind']];
+const Marquee=()=>html`<div className="mq border-y border-white/10 py-7" aria-label="Technologies et savoir-faire">${[0,1].map(k=>html`<ul key=${k} aria-hidden=${k===1}>${TECH.map(([t,i])=>html`<li key=${t} className="flex items-center gap-3 px-8 font-display font-semibold text-2xl whitespace-nowrap"><${L[i]||L.Circle} size=${22} className="text-cyan-400"/>${t}</li>`)}</ul>`)}</div>`;
+
+const FACTS=[['100 %','sur-mesure','Un design créé pour votre activité, jamais un modèle tout fait.'],['< 2 s','de chargement visé','La vitesse est contrôlée avant chaque mise en ligne.'],['3','formats testés','Votre site est vérifié sur téléphone, tablette et ordinateur.'],['60','images par seconde','Des animations fluides, qui ne ralentissent pas la lecture.']];
+const Facts=()=>html`<section className="wrap py-20" aria-label="Engagements"><${Stagger} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">${FACTS.map(([n,l,d])=>html`<${Item} key=${l}><div className="font-display font-bold text-5xl tracking-tight whitespace-nowrap">${n}</div><div className="mt-2 font-semibold">${l}</div><p className="mt-1 text-mute text-[15px]">${d}</p><//>`)}<//></section>`;
+
+/* ---------- Services ---------- */
+const SERVICES=[['Monitor','Site vitrine','Présentez votre activité, rassurez vos visiteurs et recevez des demandes de contact.'],['ShoppingBag','Boutique en ligne','Vendez vos produits à toute heure, avec paiement en ligne et suivi des commandes.'],['RefreshCw','Refonte de site','Votre site a vieilli ? Je le modernise en tenant compte de son référencement actuel.'],['LayoutDashboard','Application web','Réservation, espace client, tableau de bord : un outil adapté à votre métier.']];
+const Services=()=>html`<section id="services" className="wrap py-20 sm:py-28 grid lg:grid-cols-12 gap-12">
+  <div className="lg:col-span-4"><${Kinetic} className="h2" text="Ce que je crée pour vous"/><p className="mt-5 text-mute max-w-[380px]">Vous ne savez pas encore ce qu’il vous faut ? Décrivez votre besoin, je vous oriente vers la solution la plus simple.</p><a href="#contact" className="btn btn-g mt-8">Demander un conseil <${L.ArrowRight} size=${18}/></a></div>
+  <${Stagger} className="lg:col-span-8 grid sm:grid-cols-2 gap-5">${SERVICES.map(([i,t,d])=>html`<${Item} key=${t} className="svc glass rounded-[22px] p-7"><span className="ico grid place-items-center w-12 h-12 rounded-xl bg-indigo-400/15 text-indigo-200"><${L[i]} size=${22}/></span><h3 className="font-semibold text-xl mt-6">${t}</h3><p className="text-mute mt-2">${d}</p><//>`)}<//></section>`;
+
+/* ---------- Exemples de sites ---------- */
+const lane=r=>`M${270+r*0} ${300-r}H530A${r} ${r} 0 0 1 530 ${300+r}H270A${r} ${r} 0 0 1 270 ${300-r}Z`;
+const ArtRun=()=>html`<svg viewBox="130 60 540 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="520" fill="#e5401f"/>
+  ${[90,125,160,195,230,265].map(r=>html`<path key=${r} d=${lane(r)} fill="none" stroke="#ffd9cc" strokeOpacity=".55" strokeWidth="2.5"/>`)}
+  ${[[107,'#fff',''],[177,'#ffe14d','r2'],[247,'#1a0f3d','r3']].map(([r,c,k])=>html`<path key=${r} d=${lane(r)} pathLength="1" fill="none" stroke=${c} strokeWidth="15" strokeLinecap="round" strokeDasharray=".09 .91" className=${'run '+k}/>`)}
+  <text x="400" y="288" textAnchor="middle" fill="#fff" fontFamily="Syne" fontWeight="700" fontSize="46">Jeudi, 19 h</text><text x="400" y="326" textAnchor="middle" fill="#fff" fontFamily="Inter" fontWeight="500" fontSize="23">8 km, allure facile</text></svg>`;
+const ArtEdu=()=>html`<svg viewBox="66 70 468 390" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="600" height="520" fill="#cfe0ff"/>
+  <rect x="80" y="90" width="440" height="350" rx="26" fill="#fff"/><text x="116" y="148" fill="#14235c" fontFamily="Syne" fontWeight="700" fontSize="30">Statistiques</text><text x="116" y="180" fill="#4a5786" fontFamily="Inter" fontSize="18">Chapitre 3, la moyenne</text>
+  <g transform="rotate(-90 445 152)"><circle cx="445" cy="152" r="34" fill="none" stroke="#dfe7fb" strokeWidth="10"/><circle cx="445" cy="152" r="34" fill="none" stroke="#2f5bff" strokeWidth="10" strokeLinecap="round" pathLength="1" className="ring"/></g>
+  <rect x="116" y="212" width="368" height="12" rx="6" fill="#dfe7fb"/><rect x="116" y="212" width="368" height="12" rx="6" fill="#2f5bff" className="fill" style=${{transformBox:'fill-box'}}/>
+  ${['Revoir la leçon','Faire le quiz','Défi entre amis'].map((t,i)=>html`<g key=${t}><rect x="116" y=${246+i*58} width="368" height="46" rx="12" fill=${i===1?'#14235c':'#eff4ff'}/><circle cx="142" cy=${269+i*58} r="9" fill=${i===1?'#ffd84d':'#2f5bff'}/><text x="166" y=${275+i*58} fill=${i===1?'#fff':'#14235c'} fontFamily="Inter" fontWeight="500" fontSize="18">${t}</text></g>`)}</svg>`;
+const ArtLamp=()=>html`<svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#ffe9b0" stopOpacity=".8"/><stop offset=".8" stopColor="#ffe9b0" stopOpacity="0"/></linearGradient></defs><rect width="600" height="520" fill="#2f3b2f"/>
+  ${[[150,150,'#d96f3d','b1'],[305,215,'#e9dfc9','b2'],[455,120,'#8fae8b','b3']].map(([x,y,c,b])=>html`<g key=${x}><path d=${`M${x-58} ${y+62}H${x+58}L${x+150} 520H${x-150}Z`} fill="url(#bm)" className=${'beam '+b}/><path d=${`M${x} 0V${y}`} stroke="#10160f" strokeWidth="4"/><circle cx=${x} cy=${y+64} r="17" className="bulb"/><path d=${`M${x-14} ${y}H${x+14}C${x+22} ${y+26} ${x+62} ${y+28} ${x+66} ${y+64}H${x-66}C${x-62} ${y+28} ${x-22} ${y+26} ${x-14} ${y}Z`} fill=${c}/></g>`)}
+  <text x="84" y="470" fill="#f5efdf" fontFamily="Syne" fontWeight="700" fontSize="28">Suspension Opale</text><text x="516" y="470" textAnchor="end" fill="#f5efdf" fontFamily="Inter" fontWeight="500" fontSize="24">189 €</text></svg>`;
+const ArtFire=()=>html`<svg viewBox="380 70 390 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gl"><stop stopColor="#ff6a2b" stopOpacity=".6"/><stop offset="1" stopColor="#ff6a2b" stopOpacity="0"/></radialGradient></defs><rect width="800" height="520" fill="#3a0d12"/><circle cx="575" cy="330" r="290" fill="url(#gl)"/>
+  <g transform="translate(115 40) scale(.8)"><path className="fl" d="M575 90C600 180 690 220 690 330 690 405 640 445 575 445S460 405 460 330C460 270 500 250 510 195 535 215 540 235 545 255 570 210 580 160 575 90Z" fill="#e8421c"/><path className="fl f2" d="M582 200C595 255 650 285 650 350 650 410 615 445 575 445S500 410 500 355C500 315 525 300 535 270 550 285 555 300 558 312 575 280 584 245 582 200Z" fill="#ff8d2e"/><path className="fl f3" d="M578 305C586 335 615 355 615 390 615 425 597 445 575 445S535 425 535 395C535 372 550 360 556 342 566 352 568 360 569 366 576 350 580 330 578 305Z" fill="#ffe08a"/>
+  <path d="M440 446H710" stroke="#1c0508" strokeWidth="14" strokeLinecap="round"/><path d="M470 462 680 480M680 462 470 480" stroke="#7a3418" strokeWidth="13" strokeLinecap="round"/></g></svg>`;
+const low=t=>t[0].toLowerCase()+t.slice(1);
+const PROJECTS=[
+ {n:'Foulée',t:'Club de running',d:'Les coureurs voient les prochaines sorties et s’inscrivent en ligne.',tags:['Sport','Réservation'],a:ArtRun,c:'lg:col-span-6',
+  bg:'#e5401f',ink:'#fff',btn:'#1a0f3d',bi:'#fff',nav:['Sorties','Le club'],h:'Courez mieux, ensemble.',p:'Trois sorties par semaine, tous niveaux.',cta:'S’inscrire'},
+ {n:'Méthodia',t:'Plateforme de cours',d:'Les élèves révisent et suivent leurs progrès leçon après leçon.',tags:['Éducation','Application web'],a:ArtEdu,c:'lg:col-span-6',
+  bg:'#cfe0ff',ink:'#14235c',btn:'#2348e0',bi:'#fff',nav:['Matières'],h:'Réviser devient simple.',p:'Dix minutes par jour suffisent.',cta:'Commencer'},
+ {n:'Filament',t:'Boutique de luminaires',d:'Les clients voient la lampe allumée, puis l’achètent en quelques clics.',tags:['E-commerce','Paiement en ligne'],a:ArtLamp,c:'lg:col-span-6',
+  bg:'#2f3b2f',ink:'#f5efdf',btn:'#f5efdf',bi:'#1d261d',nav:['Boutique'],h:'La lumière juste.',p:'Suspensions en métal peint.',cta:'Acheter'},
+ {n:'Braise',t:'Restaurant',d:'La carte, les horaires et la réservation de table, accessibles en un instant.',tags:['Restauration','Site vitrine'],a:ArtFire,c:'lg:col-span-6',
+  bg:'#3a0d12',ink:'#ffe9d6',btn:'#ff8d2e',bi:'#2a070b',nav:['La carte','Horaires'],h:'Tout passe par le feu.',p:'Cuisine de saison au feu de bois.',cta:'Réserver une table'}];
+const Mini=({p})=>html`<div className="mini" aria-hidden="true" style=${{background:p.bg,color:p.ink}}>
+  <div className="chrome"><i/><i/><i/><span>${p.n}</span></div>
+  <div className="body"><div className="pic"><${p.a}/></div>
+   <div className="mnav"><b>${p.n}</b>${p.nav.map(x=>html`<span key=${x}>${x}</span>`)}</div>
+   <div className="txt"><div className="mh">${p.h}</div><div className="mp">${p.p}</div><span className="mb" style=${{background:p.btn,color:p.bi}}>${p.cta}</span></div></div></div>`;
+function Project({p,onPick}){
+  const ref=useRef(), inV=useInView(ref,{amount:.6}), [h,setH]=useState(false);
+  const touch=matchMedia('(hover:none)').matches;
+  return html`<${motion.article} ref=${ref} variants=${item} className=${'proj '+p.c+(h||(touch&&inV)?' on':'')} onPointerEnter=${()=>setH(true)} onPointerLeave=${()=>setH(false)} onFocus=${()=>setH(true)} onBlur=${()=>setH(false)}>
+    <${Mini} p=${p}/>
+    <div className="p-6 flex flex-col flex-1"><div className="flex flex-wrap gap-2 mb-3">${p.tags.map(t=>html`<span key=${t} className="text-[13px] px-2.5 py-0.5 rounded-full border border-white/15 text-mute">${t}</span>`)}</div><h3 className="font-semibold text-xl">${p.t}</h3><p className="text-mute mt-1 mb-5">${p.d}</p>
+    <button onClick=${()=>onPick(p)} className="btn btn-g mt-auto self-start">Je veux ce type de site<${L.ArrowRight} size=${18}/></button></div><//>`;
+}
+const Work=({onPick})=>html`<section id="realisations" className="wrap py-20 sm:py-28">
+  <div className="mb-12"><${Kinetic} className="h2 max-w-[900px]" text="Des exemples de sites que je peux créer pour vous"/><p className="mt-5 text-lg text-mute max-w-[620px]">Quatre sites de démonstration, pour quatre métiers différents. Un style vous plaît ? Je m’en inspire pour créer le vôtre.</p></div>
+  <${Stagger} amount=${.05} className="grid lg:grid-cols-12 gap-5">${PROJECTS.map(p=>html`<${Project} key=${p.n} p=${p} onPick=${onPick}/>`)}<//></section>`;
+
+/* ---------- Offres ---------- */
+function Offer({o,monthly,onPick}){
+  const rx=useSpring(0,{stiffness:200,damping:22}), ry=useSpring(0,{stiffness:200,damping:22}), reduce=useReducedMotion();
+  const mv=e=>{if(e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    e.currentTarget.style.setProperty('--mx',x*100+'%');e.currentTarget.style.setProperty('--my',y*100+'%');if(!reduce){ry.set((x-.5)*7);rx.set((.5-y)*5)}};
+  const out=()=>{rx.set(0);ry.set(0)};
+  return html`<${motion.div} variants=${item} style=${{perspective:1200}} className=${o.pop?'lg:-my-4':''}><${motion.article} className=${'offer '+(o.pop?'pop':'')} onPointerMove=${mv} onPointerLeave=${out} style=${{rotateX:rx,rotateY:ry}}>
+    <div className=${'in '+(o.pop?'lg:!py-11':'glass')}>
+      <div className="flex items-center justify-between gap-3 min-h-[32px]"><h3 className="font-bold text-2xl">${o.name}</h3>${o.pop&&html`<span className="text-[13px] font-semibold px-3 py-1 rounded-full bg-indigo-400/20 text-indigo-200 whitespace-nowrap">La plus populaire</span>`}</div>
+      <div className="text-mute">${o.sub}</div>
+      <div className="mt-6 h-[84px]"><div className="text-sm text-mute h-5">${o.from?'À partir de':''}</div><div className="flex items-baseline gap-2 overflow-hidden"><${AnimatePresence} mode="popLayout" initial=${false}><${motion.span} key=${monthly?'m':'o'} initial=${{y:'90%',opacity:0}} animate=${{y:0,opacity:1}} exit=${{y:'-90%',opacity:0}} transition=${{duration:.45,ease:EASE}} className="font-display font-bold text-4xl sm:text-5xl lg:text-4xl xl:text-5xl tracking-tight whitespace-nowrap !leading-[1.2]">${monthly?o.month:o.once} €<//><//><span className="text-mute whitespace-nowrap">${monthly?'/ mois':'en une fois'}</span></div></div>
+      <p className="mt-4">${o.pitch}</p>
+      <ul className="mt-6 space-y-3 text-[15px] mb-8">${[...o.list,...(monthly?['Hébergement, maintenance et mises à jour inclus']:[])].map(t=>html`<${motion.li} layout="position" key=${t} initial=${false} className="flex gap-3"><${L.Check} size=${18} className="text-cyan-400 flex-none mt-[3px]"/>${t}<//>`)}</ul>
+      <div className="mt-auto"><div className="flex items-center gap-2 text-sm text-mute mb-4"><${L.Clock} size=${16}/>${o.delay}</div><button onClick=${()=>onPick(o.id)} className=${'btn w-full '+(o.pop?'btn-p':'btn-g')}>Choisir ${o.name}<${L.ArrowRight} size=${18}/></button></div>
+    </div><//><//>`;
+}
+const TABLE=[['Nombre de pages','1 page','Jusqu’à 10','Selon le projet'],['Design adapté mobile',1,1,1],['Formulaire de contact',1,1,1],['Référencement (SEO)','De base','Optimisé','Optimisé'],['Animations','Essentielles','Avancées','Sur-mesure'],['Contenus modifiables par vous',0,1,1],['Module interactif',0,1,1],['Paiement en ligne et comptes clients',0,0,1],['Retouches','1 cycle','3 cycles','Illimitées au design']];
+const Table=()=>html`<div className="hidden md:block mt-20"><h3 className="font-bold text-2xl mb-6">Comparer les offres en détail</h3><table className="w-full text-left"><thead><tr className="border-b border-white/15"><th className="py-4 font-medium text-mute w-[34%]">Ce qui est inclus</th>${OFFERS.map(o=>html`<th key=${o.id} scope="col" className=${'py-4 px-5 font-display font-semibold text-lg '+(o.pop?'bg-indigo-400/10 rounded-t-2xl':'')}>${o.name}</th>`)}</tr></thead>
+  <tbody>${TABLE.map(([t,...v])=>html`<tr key=${t} className="border-b border-white/10"><th scope="row" className="py-4 pr-4 font-normal">${t}</th>${v.map((x,i)=>html`<td key=${i} className=${'py-4 px-5 '+(i===1?'bg-indigo-400/10 ':'')+(x===0?'text-mute':'')}>${x===1?html`<${L.Check} size=${20} className="text-cyan-400" aria-label="Inclus" role="img"/>`:x===0?'Non inclus':x}</td>`)}</tr>`)}</tbody></table></div>`;
+function Pricing({monthly,setMonthly,onPick}){
+  return html`<section id="offres" className="relative py-20 sm:py-28"><div className="absolute inset-0 pointer-events-none" style=${{background:'radial-gradient(60% 50% at 50% 45%,rgba(99,102,241,.2),transparent)'}}/><div className="wrap relative">
+    <div className="text-center flex flex-col items-center"><${Kinetic} className="h2 max-w-[820px]" text="Trois offres, des prix clairs"/><p className="mt-4 text-mute max-w-[540px]">Payez votre site en une fois, ou chaque mois avec l’hébergement et la maintenance inclus.</p>
+      <div role="radiogroup" aria-label="Mode de paiement" className="mt-8 mb-14 glass rounded-2xl p-1.5 grid sm:grid-cols-2 w-full max-w-[560px]">${[[false,'Paiement unique',''],[true,'Abonnement mensuel','maintenance incluse']].map(([v,t,s])=>html`<button key=${t} role="radio" aria-checked=${monthly===v} onClick=${()=>setMonthly(v)} className=${'relative min-h-[52px] px-4 rounded-xl font-semibold transition-colors '+(monthly===v?'text-night':'text-mute hover:text-snow')}>${monthly===v&&html`<${motion.span} layoutId="pill" className="absolute inset-0 rounded-xl bg-snow" transition=${{type:'spring',stiffness:420,damping:36}}/>`}<span className="relative block leading-tight">${t}${s&&html`<span className="block text-[13px] font-normal">${s}</span>`}</span></button>`)}</div></div>
+    <${Stagger} amount=${.05} className="grid lg:grid-cols-3 gap-5 lg:gap-6">${OFFERS.map(o=>html`<${Offer} key=${o.id} o=${o} monthly=${monthly} onPick=${onPick}/>`)}<//>
+    <p className="text-center text-mute text-sm mt-12">Abonnement avec engagement de 12 mois. Nom de domaine en supplément, au prix coûtant.</p><${Table}/></div></section>`;
+}
+
+/* ---------- Process ---------- */
+const STEPS=[['Appel et brief','30 minutes pour comprendre votre activité, vos clients et votre objectif. Vous recevez ensuite un devis détaillé, sans engagement.','PhoneCall','Jour 1'],['Maquette et design','Je dessine vos pages clés. Vous commentez directement dessus, et rien n’est codé avant votre accord.','PenTool','Semaine 1'],['Développement et animations','Le design prend vie. Vous suivez l’avancée sur un lien privé, depuis votre téléphone ou votre ordinateur.','Code','Semaines 2 à 4'],['Mise en ligne et suivi','Tests, référencement, mise en ligne, puis une prise en main pour modifier vos contenus en autonomie.','Rocket','Livraison']];
+function Process(){
+  const ref=useRef(); const {scrollYProgress}=useScroll({target:ref,offset:['start 70%','end 60%']}); const sy=useSpring(scrollYProgress,{stiffness:120,damping:28});
+  return html`<section id="process" className="overflow-x-clip wrap py-20 sm:py-28 grid lg:grid-cols-12 gap-12">
+    <div className="lg:col-span-5"><div className="lg:sticky lg:top-32"><${Kinetic} className="h2" text="Comment ça se passe"/><p className="mt-5 text-mute max-w-[400px]">Quatre étapes, du premier appel à la mise en ligne, avec un seul interlocuteur. Calendrier donné pour une offre Pro.</p><a href="#contact" className="btn btn-g mt-8">Réserver un appel <${L.ArrowRight} size=${18}/></a></div></div>
+    <ol ref=${ref} className="lg:col-span-7 relative"><div className="absolute left-[27px] top-4 bottom-4 w-[2px] bg-white/10"/><${motion.div} className="absolute left-[27px] top-4 bottom-4 w-[2px]" style=${{scaleY:sy,transformOrigin:'50% 0',background:'linear-gradient(#6366F1,#06B6D4)'}}/>
+      ${STEPS.map(([t,d,ic,w],i)=>html`<${motion.li} key=${t} initial="off" whileInView="on" viewport=${{once:true,margin:'0px 0px -32% 0px'}} className="relative pl-[84px] pb-14 last:pb-0">
+        <${motion.span} variants=${{off:{scale:.8,backgroundColor:'#12141c',color:'#A6ADBD'},on:{scale:1,backgroundColor:'#4f52d9',color:'#F8FAFC'}}} transition=${{type:'spring',stiffness:260,damping:18}} className="absolute left-0 top-0 grid place-items-center w-14 h-14 rounded-2xl border border-white/15"><${L[ic]||L.Code2||L.Circle} size=${22}/><//>
+        <${motion.div} variants=${{off:{opacity:.35,x:24},on:{opacity:1,x:0}}} transition=${{duration:.8,ease:EASE}}><div className="text-sm text-cyan-300">${w}</div><h3 className="font-semibold text-2xl mt-1">${i+1}. ${t}</h3><p className="text-mute mt-2 max-w-[520px]">${d}</p><//><//>`)}</ol></section>`;
+}
+
+/* ---------- FAQ ---------- */
+const QA=[['Combien de temps faut-il pour avoir mon site ?','Comptez 1 à 2 semaines pour un Starter et 3 à 5 semaines pour un Pro. Un projet Sur-Mesure fait l’objet d’un planning précis dans le devis. Le délai démarre dès que j’ai reçu vos textes et vos images.'],['L’hébergement est-il compris ?','Il est inclus dans l’abonnement mensuel. En paiement unique, je configure l’hébergement à votre nom : vous gardez la main et le réglez directement au fournisseur.'],['Pourrai-je modifier mon site moi-même ?','Oui, avec les offres Pro et Sur-Mesure : textes et images se changent depuis une interface simple, et je vous la présente à la livraison. Avec un Starter, envoyez-moi vos modifications, je m’en charge.'],['Comment se passe le paiement ?','En paiement unique : 40 % à la commande, 30 % à la validation du design et 30 % à la mise en ligne. En abonnement : un prélèvement par mois, avec un engagement de 12 mois.'],['Et si le design ne me plaît pas ?','Rien n’est développé avant votre accord sur la maquette. Chaque offre prévoit des cycles de retouches pour arriver au résultat que vous attendez.'],['Le site m’appartient-il ?','En paiement unique, il est à vous dès le dernier règlement. En abonnement, il vous revient à la fin des 12 premiers mois.']];
+function Faq(){
+  const [o,setO]=useState(0);
+  return html`<section id="faq" className="wrap py-20 sm:py-28 grid lg:grid-cols-12 gap-10"><div className="lg:col-span-4"><${Kinetic} className="h2" text="Questions fréquentes"/><p className="mt-5 text-mute">Une autre question ? Posez-la dans le formulaire plus bas.</p></div>
+    <div className="lg:col-span-8 border-t border-white/10">${QA.map(([q,a],i)=>html`<div key=${q} className="border-b border-white/10"><h3><button id=${'q'+i} aria-expanded=${o===i} aria-controls=${'a'+i} onClick=${()=>setO(o===i?-1:i)} className="w-full flex items-center justify-between gap-6 text-left py-6 font-semibold text-lg sm:text-xl hover:text-indigo-200 transition-colors">${q}<${motion.span} animate=${{rotate:o===i?45:0}} transition=${{type:'spring',stiffness:320,damping:22}} className="flex-none"><${L.Plus} size=${22}/><//></button></h3>
+      <${AnimatePresence} initial=${false}>${o===i&&html`<${motion.div} key="a" id=${'a'+i} role="region" aria-labelledby=${'q'+i} initial=${{height:0,opacity:0}} animate=${{height:'auto',opacity:1}} exit=${{height:0,opacity:0}} transition=${{duration:.45,ease:EASE}} className="overflow-hidden"><p className="text-mute pb-7 max-w-[640px]">${a}</p><//>`}<//></div>`)}</div></section>`;
+}
+
+/* ---------- Contact ---------- */
+const EMPTY={offer:'pro',name:'',email:'',msg:''};
+function Contact({f,setF,monthly}){
+  const [err,setErr]=useState({}), [st,setSt]=useState('idle');
+  const up=k=>e=>{setF({...f,[k]:e.target.value});setErr({...err,[k]:null})};
+  const submit=async e=>{e.preventDefault();const x={};
+    if(!f.name.trim())x.name='Indiquez votre nom.'; if(!/^\S+@\S+\.\S+$/.test(f.email.trim()))x.email='Indiquez une adresse e-mail valide.'; if(f.msg.trim().length<10)x.msg='Décrivez votre projet en quelques mots.';
+    setErr(x);const first=Object.keys(x)[0];if(first){document.getElementById('f-'+first).focus();return}
+    setSt('busy');
+    try{ if(BRAND.formEndpoint){const r=await fetch(BRAND.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...f,paiement:monthly?'mensuel':'unique'})});if(!r.ok)throw 0}
+      else{await new Promise(r=>setTimeout(r,700));if(BRAND.email)location.href='mailto:'+BRAND.email+'?subject='+encodeURIComponent('Demande de devis, offre '+OFFERS.find(o=>o.id===f.offer).name)+'&body='+encodeURIComponent(f.msg+'\n\n'+f.name+'\n'+f.email)}
+      setSt('done')}catch(_){setSt('fail')}};
+  const Field=(k,label,node)=>html`<div><label htmlFor=${'f-'+k} className="block mb-2 font-medium text-[15px]">${label}</label>${node}${err[k]&&html`<p id=${'e-'+k} className="mt-2 text-sm text-rose-300">${err[k]}</p>`}</div>`;
+  const pr=k=>({id:'f-'+k,value:f[k],onChange:up(k),className:'field','aria-invalid':!!err[k],'aria-describedby':err[k]?'e-'+k:undefined});
+  return html`<section id="contact" className="relative py-20 sm:py-28 overflow-hidden"><div className="absolute inset-0 pointer-events-none" style=${{background:'radial-gradient(50% 70% at 85% 60%,rgba(6,182,212,.2),transparent),radial-gradient(50% 70% at 15% 90%,rgba(99,102,241,.28),transparent)'}}/>
+   <div className="wrap relative grid lg:grid-cols-12 gap-12"><div className="lg:col-span-5"><${Kinetic} className="h2" text="Demandez votre devis gratuit"/><p className="mt-5 text-lg text-mute max-w-[420px]">Remplissez ce formulaire en deux minutes. Je vous réponds sous 24 h, les jours ouvrés.</p>
+      <ul className="mt-8 space-y-4">${[['MessageCircle','Un échange direct, sans intermédiaire'],['FileText','Un devis détaillé et gratuit'],['ShieldCheck','Aucun engagement avant signature']].map(([i,t])=>html`<li key=${t} className="flex items-center gap-3"><${L[i]||L.Check} size=${20} className="text-cyan-400"/>${t}</li>`)}</ul></div>
+    <div className="lg:col-span-7 glass rounded-[26px] p-5 sm:p-9 min-h-[560px] grid" style=${{backdropFilter:'blur(14px)'}}><${AnimatePresence} mode="wait" initial=${false}>
+     ${st==='done'?html`<${motion.div} key="ok" role="status" initial=${{opacity:0,scale:.95}} animate=${{opacity:1,scale:1}} exit=${{opacity:0}} transition=${{duration:.5,ease:EASE}} className="self-center text-center flex flex-col items-center">
+       <div className="relative w-32 h-32">${[...Array(12)].map((_,i)=>html`<${motion.span} key=${i} className="absolute left-1/2 top-1/2 w-2 h-2 -ml-1 -mt-1 rounded-full" style=${{background:i%2?'#06B6D4':'#818cf8'}} initial=${{x:0,y:0,opacity:0}} animate=${{x:Math.cos(i*Math.PI/6)*110,y:Math.sin(i*Math.PI/6)*110,opacity:[0,1,0],scale:[1,1.4,.3]}} transition=${{duration:1.1,delay:.55,ease:'easeOut'}}/>`)}
+        <svg viewBox="0 0 120 120" className="w-full h-full" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><defs><linearGradient id="okg"><stop stopColor="#818cf8"/><stop offset="1" stopColor="#06B6D4"/></linearGradient></defs><${motion.circle} cx="60" cy="60" r="52" stroke="url(#okg)" strokeWidth="5" initial=${{pathLength:0}} animate=${{pathLength:1}} transition=${{duration:.7,ease:'easeInOut'}}/><${motion.path} d="M38 62 54 78 84 45" stroke="#F8FAFC" strokeWidth="7" initial=${{pathLength:0,opacity:0}} animate=${{pathLength:1,opacity:1}} transition=${{duration:.4,delay:.6}}/></svg></div>
+       <h3 className="font-bold text-3xl mt-7">${BRAND.formEndpoint?'Demande envoyée':BRAND.email?'Votre e-mail est prêt':'Merci de votre intérêt'}</h3><p className="text-mute mt-3 max-w-[420px]">${BRAND.formEndpoint?'Je vous réponds sous 24 h, les jours ouvrés.':BRAND.email?'Votre messagerie s’ouvre avec votre demande : il ne reste qu’à l’envoyer. Sinon, écrivez à '+BRAND.email+'.':'Le site est en cours de lancement et l’envoi n’est pas encore activé : votre message n’a pas été transmis.'}</p>
+       <button className="btn btn-g mt-8" onClick=${()=>{setF(EMPTY);setSt('idle')}}>Faire une autre demande</button><//>`
+     :html`<${motion.form} key="f" noValidate onSubmit=${submit} exit=${{opacity:0,y:-20}} transition=${{duration:.3}} className="space-y-6">
+       <fieldset><legend className="mb-2 font-medium text-[15px]">L’offre qui vous intéresse</legend><div className="grid sm:grid-cols-3 gap-2.5">${OFFERS.map(o=>html`<label key=${o.id} className=${'relative cursor-pointer rounded-2xl border p-4 transition-colors has-[:focus-visible]:ring-2 ring-cyan-300 '+(f.offer===o.id?'border-transparent':'border-white/15 hover:border-white/35')}>
+         <input type="radio" name="offer" id=${'f-offer-'+o.id} value=${o.id} checked=${f.offer===o.id} onChange=${up('offer')} className="sr-only"/>${f.offer===o.id&&html`<${motion.span} layoutId="chip" className="absolute inset-0 rounded-2xl border-2 border-indigo-400 bg-indigo-400/15" transition=${{type:'spring',stiffness:420,damping:36}}/>`}<span className="relative block font-semibold">${o.name}</span><span className="relative block text-sm text-mute">${o.from?'dès ':''}${monthly?o.month+' € / mois':o.once+' €'}</span></label>`)}</div></fieldset>
+       <div className="grid sm:grid-cols-2 gap-5">${Field('name','Votre nom',html`<input type="text" autoComplete="name" placeholder="Camille Martin" ...${pr('name')}/>`)}${Field('email','Votre e-mail',html`<input type="email" autoComplete="email" placeholder="camille@entreprise.fr" ...${pr('email')}/>`)}</div>
+       ${Field('msg','Votre projet',html`<textarea rows="5" placeholder="Votre activité, l’objectif du site, une date idéale…" ...${pr('msg')}/>`)}
+       ${st==='fail'&&html`<p role="alert" className="text-rose-300">L’envoi a échoué. Réessayez dans un instant${BRAND.email?', ou écrivez à '+BRAND.email:''}.</p>`}
+       <button type="submit" disabled=${st==='busy'} className="btn btn-p w-full">${st==='busy'?html`<${L.LoaderCircle} size=${18} className="animate-spin"/>Envoi en cours`:html`Envoyer ma demande<${L.Send} size=${17}/>`}</button><//>`}<//></div></div></section>`;
+}
+const Footer=()=>html`<footer className="border-t border-white/10"><div className="wrap py-14 grid md:grid-cols-12 gap-10"><div className="md:col-span-6"><${Logo}/><p className="text-mute mt-4 max-w-[340px]">Création de sites web sur-mesure et animés, pour les indépendants, les commerces et les entreprises.</p></div>
+  <nav aria-label="Pied de page" className="md:col-span-3 flex flex-col items-start">${NAV.slice(1).map(([t,h])=>html`<a key=${h} href=${'#'+h} className="link py-2.5 text-mute hover:text-snow">${t}</a>`)}</nav>
+  <div className="md:col-span-3"><div className="py-2.5 font-medium">Un projet en tête ?</div><a href=${BRAND.email?'mailto:'+BRAND.email:'#contact'} className="link py-2.5 inline-block text-mute hover:text-snow">${BRAND.email||'Demander un devis gratuit'}</a></div></div>
+  <div className="wrap border-t border-white/10 py-6 text-sm text-mute">© ${new Date().getFullYear()} ${BRAND.name}. Tous droits réservés.</div></footer>`;
+
+function App({saved}){
+  const [monthly,setMonthly]=useState(!!saved.monthly), [f,setF]=useState({...EMPTY,...saved.f});
+  const live=useRef(); live.current={monthly,f};
+  useEffect(()=>{window.claude?.hot?.snapshot?.(()=>live.current)},[]);
+  const pickOffer=id=>{setF(v=>({...v,offer:id}));go('contact')};
+  const pickProj=p=>{setF(v=>({...v,msg:v.msg.trim()&&!v.msg.startsWith('J’aimerais un site du même type que')?v.msg:`J’aimerais un site du même type que l’exemple « ${p.n} » (${low(p.t)}). Mon activité : `}));go('contact')};
+  return html`<${MotionConfig} reducedMotion="user"><a href="#offres" className="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:top-4 focus:left-4 focus:bg-snow focus:text-night focus:p-3">Aller aux offres</a><${Header}/><main><${Hero}/><${Marquee}/><${Facts}/><${Services}/><${Work} onPick=${pickProj}/><${Pricing} monthly=${monthly} setMonthly=${setMonthly} onPick=${pickOffer}/><${Process}/><${Faq}/><${Contact} f=${f} setF=${setF} monthly=${monthly}/></main><${Footer}/><//>`;
+}
+const start=d=>ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} saved=${d||{}}/>`);
+const hot=window.claude?.hot; hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
