@@ -1,14 +1,20 @@
-# Orbe, création de sites web
+# Orbe
 
-Site vitrine en React, Tailwind CSS, Framer Motion et icônes Lucide. Aucune installation : c'est un site statique.
+Site vitrine statique : aucune installation, aucun build.
 
-## Modifier le site
+- `index.html` : page et balises de partage
+- `assets/app.js` : contenu et animations
+- `assets/site.css`, `assets/style.css` : styles
+- `assets/icons.js` : icônes Lucide utilisées
 
-Tout est dans `index.html`, en haut du script :
+## Modifier le contenu (`assets/app.js`)
 
-- `BRAND` : nom de l'activité, e-mail affiché, adresse du service qui reçoit le formulaire
-- `OFFERS` : offres, prix et contenus
-- `TABLE` : tableau comparatif
+- `BRAND` : nom, adresse e-mail, service de formulaire
+- `OFFERS` et `TABLE` : prix et contenu des offres
+- `PROJECTS` : sites de démonstration
+- `TRADES` et `PALS` : métiers et ambiances de l'aperçu en direct
 - `QA` : questions fréquentes
 
-`assets/style.css` contient les classes Tailwind déjà utilisées dans la page ; une nouvelle classe doit y être ajoutée.
+Après une modification, augmenter le numéro `?v=` dans `index.html` pour que les visiteurs reçoivent la nouvelle version.
+
+Photos de démonstration : Unsplash.
